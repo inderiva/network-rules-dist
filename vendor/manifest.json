@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-30T01:59:21.128Z",
+  "updated_at": "2026-12-01T09:25:10.039Z",
   "sing_box_version": "1.13.4",
   "sources": [
     {
       "tag": "geosite-cn",
       "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-      "sha256": "e0bdff40b78c030f51992234936fbe56608a5cc3e90d0b02275df0557d9e6580",
+      "sha256": "c3adb0b6cef79172b83e5c90e7e3ff19b7ba8432d17c601a1d6b16970f331dcc",
       "entries": 9564
     },
     {
