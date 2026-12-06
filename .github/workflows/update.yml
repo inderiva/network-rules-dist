@@ -127,4 +127,14 @@ jobs:
             echo "Release run targets $published_sha instead of $main_sha." >&2
             exit 1
           fi
-          gh run watch "$publish_run_id" --exit-status
+          for attempt in $(seq 1 5); do
+            if gh run watch "$publish_run_id" --exit-status; then
+              exit 0
+            fi
+            status="$(gh run view "$publish_run_id" --json status --jq '.status' 2>/dev/null || true)"
+            if [ "$status" = 'completed' ]; then
+              exit 1
+            fi
+            sleep 3
+          done
+          exit 1
