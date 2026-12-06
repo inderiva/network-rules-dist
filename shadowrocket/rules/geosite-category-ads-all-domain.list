@@ -1,7 +1,7 @@
 # NAME: geosite-category-ads-all-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 909
+# TOTAL: 911
 
 .1rx.io
 .2mdn-cn.net
@@ -853,6 +853,8 @@ mc.yango.com
 metrics.21-school.ru
 metrika.kontur.ru
 new-adv.ozon.ru
+o207216.ingest.sentry.io
+o207216.ingest.us.sentry.io
 o33249.ingest.sentry.io
 o33249.ingest.us.sentry.io
 o4504926511693824.ingest.sentry.io
