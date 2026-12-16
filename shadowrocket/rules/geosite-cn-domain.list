@@ -1,7 +1,7 @@
 # NAME: geosite-cn-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 9677
+# TOTAL: 9676
 
 .0033.cn
 .00cdn.com
@@ -441,7 +441,6 @@
 .8m2.net
 .8n82b.cn
 .8uri.cn
-.900.la
 .900cha.com
 .91.com
 .917.com

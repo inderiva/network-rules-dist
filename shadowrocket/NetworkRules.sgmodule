@@ -171,7 +171,6 @@ DOMAIN,xray.mail.ru,REJECT
 DOMAIN-SUFFIX,1rx.io,REJECT
 DOMAIN-SUFFIX,2mdn-cn.net,REJECT
 DOMAIN-SUFFIX,2mdn.net,REJECT
-DOMAIN-SUFFIX,51.la,REJECT
 DOMAIN-SUFFIX,51y5.net,REJECT
 DOMAIN-SUFFIX,7box.vip,REJECT
 DOMAIN-SUFFIX,a.adtng.com,REJECT
@@ -466,7 +465,6 @@ DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
 DOMAIN-SUFFIX,cxhub.ru,REJECT
 DOMAIN-SUFFIX,da.hunantv.com,REJECT
 DOMAIN-SUFFIX,da.mgtv.com,REJECT
-DOMAIN-SUFFIX,data.flurry.com,REJECT
 DOMAIN-SUFFIX,data.mistat.india.xiaomi.com,REJECT
 DOMAIN-SUFFIX,data.mistat.intl.xiaomi.com,REJECT
 DOMAIN-SUFFIX,data.mistat.rus.xiaomi.com,REJECT
@@ -479,6 +477,7 @@ DOMAIN-SUFFIX,dig.bdurl.net,REJECT
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,doubleclick.cn,REJECT
 DOMAIN-SUFFIX,doubleclick.com,REJECT
+DOMAIN-SUFFIX,doubleclick.ne.jp,REJECT
 DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,drmcmm.baidu.com,REJECT
 DOMAIN-SUFFIX,dt.dbankcloud.ru,REJECT
