@@ -1,12 +1,11 @@
 # NAME: geosite-category-ads-all-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 917
+# TOTAL: 916
 
 .1rx.io
 .2mdn-cn.net
 .2mdn.net
-.51.la
 .51y5.net
 .7box.vip
 .a.adtng.com
@@ -301,7 +300,6 @@
 .cxhub.ru
 .da.hunantv.com
 .da.mgtv.com
-.data.flurry.com
 .data.mistat.india.xiaomi.com
 .data.mistat.intl.xiaomi.com
 .data.mistat.rus.xiaomi.com
@@ -314,6 +312,7 @@
 .doubleclick-cn.net
 .doubleclick.cn
 .doubleclick.com
+.doubleclick.ne.jp
 .doubleclick.net
 .drmcmm.baidu.com
 .dt.dbankcloud.ru

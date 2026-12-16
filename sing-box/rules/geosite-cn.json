@@ -1070,7 +1070,6 @@
         "8m2.net",
         "8n82b.cn",
         "8uri.cn",
-        "900.la",
         "900cha.com",
         "91.com",
         "917.com",
@@ -9684,14 +9683,14 @@
         "zzzmap.com"
       ],
       "domain_regex": [
-        "^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$",
         ".+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$",
         "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
-        "^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$",
         "^nis.+\\.10010\\.com$",
         ".+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
+        "^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$",
         "^.+-mihayo\\.akamaized\\.net$",
-        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
+        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$",
+        "^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$"
       ]
     }
   ]
