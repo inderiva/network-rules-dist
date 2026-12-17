@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:27:06.146Z",
+  "updated_at": "2026-12-17T23:40:21.879Z",
   "sing_box_version": "1.13.4",
   "sources": [
     {
@@ -20,10 +20,10 @@
         "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt",
         "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt"
       ],
-      "sha256": "ab01c19a9e27616dd9ce8695e19718b97f3d6b83f81d1f7c8a932b124db3a9e9",
-      "entries": 5427,
-      "ipv4": 4134,
-      "ipv6": 1293
+      "sha256": "820822c56e273e27c5814f4e309aaa84ed6dc4a60e94831612ba536ec8d1b42d",
+      "entries": 5423,
+      "ipv4": 4131,
+      "ipv6": 1292
     }
   ]
 }
