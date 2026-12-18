@@ -27,6 +27,7 @@
         "amp-api-edge-lb-cn.itunes-apple.com.akadns.net",
         "amp-api-edge-lb.itunes-apple.com.akadns.net",
         "amp-api-edge.apps.apple.com",
+        "amp-api-edge.media.apple.com",
         "amp-api-edge.music.apple.com",
         "amp-api-search-edge.apps.apple.com",
         "amp-api-updates.apps.apple.com",
@@ -503,6 +504,7 @@
         "s5.mzstatic.com",
         "safebrowsing-cache.google.com",
         "safebrowsing.googleapis.com",
+        "sandbox.itunes.apple.com",
         "sdx.microsoft.com",
         "se-edge.itunes.apple.com",
         "se2.itunes.apple.com",
@@ -1594,6 +1596,7 @@
         "applogcdn.com",
         "applysquare.com",
         "applysquare.net",
+        "appmiaoda.com",
         "appracle.com",
         "appserviceenvironment.cn",
         "appsimg.com",
@@ -6219,6 +6222,7 @@
         "mncmsidlab1.cn",
         "mndqlib.net",
         "mnw.cn",
+        "moark.com",
         "mob.com",
         "mobads-logs.baidu.com",
         "mobads-pre-config.cdn.bcebos.com",
@@ -7729,6 +7733,7 @@
         "t3go.cn",
         "t8tms.com",
         "t9tms.com",
+        "tabbit.com",
         "tacool.com",
         "tadu.com",
         "tai3.cn",
@@ -9683,14 +9688,14 @@
         "zzzmap.com"
       ],
       "domain_regex": [
-        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$",
         "^nis.+\\.10010\\.com$",
-        ".+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
         "^.+-mihayo\\.akamaized\\.net$",
-        "^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$",
+        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$",
+        ".+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
         "^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$",
-        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
-        ".+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$"
+        "^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$",
+        ".+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$",
+        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$"
       ]
     }
   ]
