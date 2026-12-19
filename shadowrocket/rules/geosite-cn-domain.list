@@ -1,7 +1,7 @@
 # NAME: geosite-cn-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 9681
+# TOTAL: 9683
 
 .0033.cn
 .00cdn.com
@@ -3245,6 +3245,8 @@
 .fixdown.com
 .fjctyiptv.cn
 .fjsen.com
+.flashcat.cloud
+.flashduty.com
 .flgff.cn
 .fliggy.com
 .flowus.cn
