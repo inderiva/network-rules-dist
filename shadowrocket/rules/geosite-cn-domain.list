@@ -1,7 +1,7 @@
 # NAME: geosite-cn-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 9683
+# TOTAL: 9717
 
 .0033.cn
 .00cdn.com
@@ -871,6 +871,8 @@
 .andfx.cn
 .andfx.net
 .anfensi.com
+.anfutong.cn
+.anfutong.com.cn
 .anhuinews.com
 .anhuiyun.com
 .animetamashi.cn
@@ -1256,6 +1258,8 @@
 .beatsbydre.com.cn
 .beatsep.cn
 .beckyroom.com
+.beibao.cn
+.beibao.com.cn
 .beie.org
 .beifangsl.cn
 .beihaidc.com
@@ -3236,6 +3240,7 @@
 .filez.com
 .filmorigin.com
 .fimmu.com
+.financialsoccer.com.cn
 .finchina.com
 .finclip.com
 .findlaw.cn
@@ -3855,6 +3860,7 @@
 .hitevision-solutions.com
 .hitv.com
 .hiu58.cn
+.hivoice.cn
 .hiyd.com
 .hjapi.com
 .hjfile.cn
@@ -5390,8 +5396,11 @@
 .markji.com
 .marscode.cn
 .marscode.com.cn
+.marvis.qq.com
 .mashangfangxin.com
 .mashort.cn
+.mastercard.cn
+.mastercard.com.cn
 .matpool.com
 .matpool.net
 .max-c.com
@@ -5550,6 +5559,8 @@
 .mijisou.com
 .mikecrm.com
 .mil.cn
+.mimo.mi.com
+.mimo.xiaomi.com
 .minapp.com
 .mincdn.com
 .mindspore.cn
@@ -6107,6 +6118,12 @@
 .papocket.com
 .passport-log.youku.com
 .paydxm.com
+.paypal.com.cn
+.paypal.net.cn
+.paypal.org.cn
+.paypalcommunity.cn
+.paypalhere.cn
+.paypalhere.com.cn
 .pb.i.sogou.com
 .pbccrc.org.cn
 .pbiwebcontent.cn
@@ -6241,8 +6258,13 @@
 .ppximg.com
 .ppxstatic.com
 .ppxvod.com
+.practicalmoneyskills.cn
+.practicalmoneyskills.com.cn
 .prestodb-china.com
 .prestodb.net.cn
+.priceless.com.cn
+.pricelessbeijing.cn
+.pricelessbeijing.com.cn
 .primeday.cn
 .primeday.com.cn
 .privateapi.xyz
@@ -7019,6 +7041,7 @@
 .steampowered.com.8686c.com
 .steampp.net
 .steamstatic.com.8686c.com
+.stepfun.com
 .stkfanli.com
 .stmicroelectronics.com.cn
 .sto-express.cn
@@ -7546,6 +7569,7 @@
 .trae.guru
 .trafficmanager.cn
 .traveldaily.cn
+.travelex.com.cn
 .travelsky.com.cn
 .travelskymobile.cn
 .tripcdn.cn
@@ -7726,6 +7750,7 @@
 .unisdigital.com
 .unisemicon.com
 .unisoc.com
+.unisound.com
 .unispc.com
 .uniswdc.com
 .unity.cn
@@ -7846,6 +7871,12 @@
 .vipmro.com
 .vipmro.net
 .vipstatic.com
+.visa.cn
+.visa.com.cn
+.visainfinite.cn
+.visapay.cn
+.visaplatinum.cn
+.visaplatinum.com.cn
 .vistopia.com.cn
 .viviv.com
 .vivo.cn
@@ -8123,6 +8154,7 @@
 .wenxiaozhan.com
 .wenxiaozhan.net
 .wenxin-ge.com
+.wenxin.baidu.com
 .werepository.com.cn
 .west.cn
 .west95582.com
@@ -8459,6 +8491,7 @@
 .xn--7hvy28f.cn
 .xn--8y0a063a
 .xn--9krt00a
+.xn--bnq297cix3a.cn
 .xn--ces58mzziik1c.com
 .xn--czrs0t4phtr3a.cn
 .xn--fiq53l6wcx3kp9bc7joo6apn8a.cn
@@ -8475,6 +8508,7 @@
 .xn0.cc
 .xnfz.seu.edu.cn
 .xnpic.com
+.xoom.net.cn
 .xopenbeta.com
 .xoyo.com
 .xoyocdn.com
@@ -8618,7 +8652,6 @@
 .yiwanzhushou.com
 .yixc.com
 .yixi.tv
-.yiyan.baidu.com
 .yiyaojd.com
 .yiyouliao.com
 .yizhibo.com
@@ -8784,6 +8817,7 @@
 .yunxinfw.com
 .yunxiu.com
 .yunzhijia.com
+.yunzhisheng.cn
 .yunzhuxue.com
 .yupao.com
 .yupaowang.com
