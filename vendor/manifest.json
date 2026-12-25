@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T00:28:36.861Z",
+  "updated_at": "2026-12-25T00:20:37.419Z",
   "sing_box_version": "1.13.4",
   "sources": [
     {
       "tag": "geosite-cn",
       "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-      "sha256": "c0d72f9866641d7a91b4115dff401a5d58480598364cb704ac2e9e3dd6825b3b",
+      "sha256": "2d8c74b0406e90dd2dc7217018805fe1289d7743ccffd037503ef6c24c9f2593",
       "entries": 9725
     },
     {
@@ -20,10 +20,10 @@
         "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt",
         "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt"
       ],
-      "sha256": "94176ac1bee29f219139c7a942d266ce8c79c4c115ba2497e68fff09258cbb3d",
-      "entries": 5404,
-      "ipv4": 4111,
-      "ipv6": 1293
+      "sha256": "994e8b2dce62248e375efa8574edd3898ff94dedf86b5795acfc19cae29cb4cb",
+      "entries": 5645,
+      "ipv4": 4109,
+      "ipv6": 1536
     }
   ]
 }
