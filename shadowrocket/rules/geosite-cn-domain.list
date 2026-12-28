@@ -1,7 +1,7 @@
 # NAME: geosite-cn-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 9717
+# TOTAL: 9720
 
 .0033.cn
 .00cdn.com
@@ -1883,6 +1883,7 @@
 .chainedbox.com
 .chainnode.com
 .chaip.me
+.challenges.cloudflare-cn.com
 .changanfunds.com
 .changba.com
 .changdunovel.com
@@ -3466,6 +3467,7 @@
 .geektool.top
 .geely.com
 .geetest.com
+.geevisit.com
 .geforce.cn
 .gefund.com.cn
 .gei6.com
@@ -3614,6 +3616,7 @@
 .gsadds.com
 .gsctyiptv.cn
 .gseen.com
+.gsensebot.com
 .gsgh.cn
 .gsjtyiptv.cn
 .gslbdns.com
@@ -6538,6 +6541,8 @@
 .realme.net
 .realmebbs.com
 .realmemobile.com
+.recaptcha-cn.net
+.recaptcha.net
 .redcross.org.cn
 .redelight.cn
 .redenmc.com
@@ -9562,8 +9567,6 @@ publicassets.cdn-apple.com
 qiao-cn.com
 qpx.googleflights.net
 radio.itunes.apple.com
-recaptcha-cn.net
-recaptcha.net
 redirector.bdn.dev
 redirector.c.chat.google.com
 redirector.c.mail.google.com
