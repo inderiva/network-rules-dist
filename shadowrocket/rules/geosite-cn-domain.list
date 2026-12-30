@@ -1,7 +1,7 @@
 # NAME: geosite-cn-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 9720
+# TOTAL: 9746
 
 .0033.cn
 .00cdn.com
@@ -819,6 +819,12 @@
 .allflow.cn
 .allhistory.com
 .alloyteam.com
+.allsaints.group
+.allsaints.site
+.allsaints.tv
+.allsaintsapp.cn
+.allsaintsm.com
+.allsaintsmusic.com
 .allwinnertech.com
 .allyes.com
 .alog.umeng.com
@@ -994,6 +1000,11 @@
 .asklink.com
 .asktug.com
 .asmlink.cn
+.asofme.cn
+.asofme.com
+.asofone.cn
+.asofone.com
+.asofone.xyz
 .aspect-upush.umeng.com
 .assoc-amazon.cn
 .assp.sohu.com
@@ -1695,6 +1706,7 @@
 .cczq.net
 .cd120.com
 .cd120.info
+.cddyjy.com
 .cdkeynogap.com
 .cdn-go.cn
 .cdn.jetbrains.com
@@ -1875,6 +1887,7 @@
 .cgames.com
 .cgbchina.com.cn
 .cgigc.com.cn
+.cgsan.com
 .cgws.com
 .cgyouxi.com
 .ch.com
@@ -2234,6 +2247,7 @@
 .cmvideo.cn
 .cn
 .cn-beijing.aliyuncs.com
+.cn-beijing.maas.aliyuncs.com
 .cn-cdn1.skymansion.net
 .cn-chengdu.aliyuncs.com
 .cn-guangzhou.aliyuncs.com
@@ -2552,6 +2566,7 @@
 .daojia.com
 .daotudashi.com
 .daovoice.io
+.dashscope.aliyuncs.com
 .data.mistat.india.xiaomi.com
 .data.mistat.intl.xiaomi.com
 .data.mistat.rus.xiaomi.com
@@ -2818,6 +2833,7 @@
 .doubanio.com
 .doubao-dev.com
 .doubao.com
+.doubao.link
 .doubaoapps.com
 .doubaocdn.com
 .doubo03.com
@@ -4822,6 +4838,7 @@
 .kcdnvip.com
 .kcttpa.com
 .kd100.com
+.kdgalaxy.com
 .kdocs.cn
 .kdslife.com
 .ke.com
@@ -5571,6 +5588,7 @@
 .mingyuanfund.com
 .mingyuanyun.com
 .minhangshi.com
+.minimax.cn
 .minimaxi.com
 .miniso.cn
 .minisohome.cn
@@ -5628,6 +5646,7 @@
 .modelarts-maas.cn
 .modelarts-maas.com
 .modelers.cn
+.modelscope.cn
 .modernjs.cn
 .modex.com.cn
 .moedu.com
@@ -6366,6 +6385,7 @@
 .qianwen.aliyun.com
 .qianwen.com
 .qianwenai.com
+.qianwenaiapi.com
 .qianxin.com
 .qianxincdn.com
 .qianxuecloud.com
@@ -6851,6 +6871,7 @@
 .si12333.cn
 .sichuanair.com
 .sifou.com
+.siliconflow.cn
 .simei8.com
 .simuwang.com
 .sina
@@ -7314,6 +7335,7 @@
 .tencentcloudapi.com
 .tencentcloudclub.com
 .tencentcloudcr.com
+.tencentcloudmaas.com
 .tencentcloudmarket.com
 .tencentcloudns.com
 .tencentcloudsec.com
@@ -7332,6 +7354,7 @@
 .tencentelasticsearch.com
 .tencentid.com
 .tencentidentity.com
+.tencentmaas.com
 .tencentmiying.com
 .tencentmusic.com
 .tencentproxy.com
@@ -8647,6 +8670,7 @@
 .yinxiang.com
 .yinyuetai.com
 .yinzhaowang.com
+.yiqiaigc.com
 .yiqianbao.com
 .yiqifa.com
 .yiqifa.org
@@ -9028,6 +9052,7 @@
 .zjshulong.com
 .zjstv.com
 .zjxhedu.com
+.zjxingyun.xin
 .zjytxd.cn
 .zjytxp.cn
 .zjzs.net
@@ -9267,6 +9292,7 @@ dc1.ksn.kaspersky-labs.com
 dd-cdn.origin-apple.com.akadns.net
 dejavu.apple.com
 developer.microsoft.com
+device-config.pcms.apple.com
 devimages-cdn.apple.com
 devstreaming-cdn.apple.com
 dg-meta.video.google.com
