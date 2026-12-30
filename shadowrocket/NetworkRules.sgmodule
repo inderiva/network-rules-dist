@@ -109,6 +109,7 @@ DOMAIN,metrika.kontur.ru,REJECT
 DOMAIN,new-adv.ozon.ru,REJECT
 DOMAIN,o207216.ingest.sentry.io,REJECT
 DOMAIN,o207216.ingest.us.sentry.io,REJECT
+DOMAIN,o30969.ingest.us.sentry.io,REJECT
 DOMAIN,o33249.ingest.sentry.io,REJECT
 DOMAIN,o33249.ingest.us.sentry.io,REJECT
 DOMAIN,o4504926511693824.ingest.sentry.io,REJECT
