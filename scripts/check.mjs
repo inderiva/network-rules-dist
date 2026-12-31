@@ -22,7 +22,7 @@ const required = [
   'sing-box/rules/geosite-category-ads-all.srs',
   'sing-box/rules/geoip-cn.srs'
 ];
-if (!privateProfile) required.push('shadowrocket/NetworkRules.conf');
+if (!privateProfile) required.push('shadowrocket/NetworkRules.conf', 'stash/NetworkRules.yaml');
 if (rulesBaseUrl) required.push('sing-box/route.remote.fragment.json', 'sing-box/route.resolve.remote.fragment.json');
 for (const path of required) await readFile(resolve(outputDir, path));
 
@@ -120,6 +120,40 @@ if (rulesBaseUrl && !stash.includes(`path: ./rules/${expectedCacheNamespace}/`))
 const stashRegex = await readFile(resolve(outputDir, 'stash/rules/geosite-category-ads-all-classical.yaml'), 'utf8');
 if (stashRegex.split('\n').filter((line) => line.includes('DOMAIN-REGEX,')).length !== 1) {
   throw new Error('Stash 未完整保留标量 DOMAIN-REGEX');
+}
+if (!privateProfile) {
+  const stashConfig = await readFile(resolve(outputDir, 'stash/NetworkRules.yaml'), 'utf8');
+  const stashProxyPolicy = targets.stash.proxy_policy;
+  const stashAdsIndex = stashConfig.indexOf('- RULE-SET,geosite-category-ads-all-domain,REJECT');
+  const stashLanIndex = stashConfig.indexOf('- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve');
+  const stashCnIndex = stashConfig.indexOf('- RULE-SET,geosite-cn-domain,DIRECT');
+  const stashGeoipIndex = stashConfig.indexOf('- RULE-SET,geoip-cn,DIRECT,no-resolve');
+  const stashMatchIndex = stashConfig.indexOf(`- MATCH,${stashProxyPolicy}`);
+  if (stashAdsIndex < 0 || stashLanIndex < 0 || stashCnIndex < 0 || stashGeoipIndex < 0 || stashMatchIndex < 0
+    || !(stashAdsIndex < stashLanIndex && stashLanIndex < stashCnIndex && stashCnIndex < stashGeoipIndex && stashGeoipIndex < stashMatchIndex)) {
+    throw new Error('Stash 主配置路由顺序错误');
+  }
+  if (/^\s*-\s*RULE-SET,geoip-cn,DIRECT$/m.test(stashConfig) || /^\s*-\s*GEOIP,CN,DIRECT$/m.test(stashConfig)) {
+    throw new Error('Stash 主配置不应使用可能触发本地解析的中国 IP 规则');
+  }
+  if (/^\s*-\s*MATCH,DIRECT$/m.test(stashConfig) || (stashConfig.match(/^\s*-\s*MATCH,/gm) ?? []).length !== 1) {
+    throw new Error(`Stash 主配置必须唯一使用 MATCH,${stashProxyPolicy}`);
+  }
+  if (!stashConfig.includes(`- name: ${stashProxyPolicy}`) || !/^\s+include-all:\s*true$/m.test(stashConfig)) {
+    throw new Error('Stash 主配置缺少带 include-all 的代理策略组');
+  }
+  if (!stashConfig.includes('https://223.5.5.5/dns-query') || !stashConfig.includes('https://1.12.12.12/dns-query')) {
+    throw new Error('Stash 主配置缺少 IP 型 DoH DNS');
+  }
+  if (/^\s*-\s*(?:system|(?:\d{1,3}\.){3}\d{1,3})$/m.test(stashConfig)) {
+    throw new Error('Stash 主配置不应包含明文 DNS 或 system DNS');
+  }
+  if (!stashConfig.includes(`path: ./rules/${expectedCacheNamespace}/`) || !stashConfig.includes(`${rulesBaseUrl}/stash/rules/`)) {
+    throw new Error('Stash 主配置缺少版本化缓存路径或远程 provider URL');
+  }
+  if (/192\.168\.0\.\d{1,3}(?!\/)|\.(?:internal|local|test)\./i.test(stashConfig)) {
+    throw new Error('Stash 公开主配置包含私有环境信息');
+  }
 }
 
 const manifest = await readJson(resolve(rootDir, 'vendor/manifest.json'));

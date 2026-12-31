@@ -104,10 +104,12 @@ test('public README stays empty and generated metadata remains neutral', async (
   const readme = await readFile(resolve(rootDir, 'README.md'), 'utf8');
   const config = await readFile(resolve(rootDir, 'shadowrocket/NetworkRules.conf'), 'utf8');
   const module = await readFile(resolve(rootDir, 'shadowrocket/NetworkRules.sgmodule'), 'utf8');
+  const stashConfig = await readFile(resolve(rootDir, 'stash/NetworkRules.yaml'), 'utf8');
   const override = await readFile(resolve(rootDir, 'stash/NetworkRules.stoverride'), 'utf8');
   assert.equal(readme, '');
   assert.match(module, /#!desc=仅添加广告拒绝规则，不修改直连、代理或最终策略/);
   assert.match(config, /Public rules only; nodes remain managed by Shadowrocket/);
+  assert.match(stashConfig, /Public rules only; add proxies or proxy-providers locally or via an override/);
   assert.match(override, /desc: '仅添加广告拦截，不修改直连、代理或最终策略'/);
 });
 
@@ -142,6 +144,34 @@ test('Stash default override is advertising-only and uses a fresh cache namespac
   assert.doesNotMatch(override, /geosite-cn|geoip-cn|,DIRECT$|,PROXY$/m);
   assert.match(override, /path: \.\/rules\/network-rules-dist-v2\//);
   assert.match(override, /\/network-rules-dist\/release\/stash\/rules\//);
+});
+
+test('Stash main config routes China domains and direct IPs without IP-triggered local DNS', async () => {
+  const config = await readFile(resolve(rootDir, 'stash/NetworkRules.yaml'), 'utf8');
+  const adsDomain = config.indexOf('- RULE-SET,geosite-category-ads-all-domain,REJECT');
+  const adsClassical = config.indexOf('- RULE-SET,geosite-category-ads-all-classical,REJECT');
+  const lan = config.indexOf('- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve');
+  const cnDomain = config.indexOf('- RULE-SET,geosite-cn-domain,DIRECT');
+  const cnClassical = config.indexOf('- RULE-SET,geosite-cn-classical,DIRECT');
+  const geoip = config.indexOf('- RULE-SET,geoip-cn,DIRECT,no-resolve');
+  const final = config.indexOf('- MATCH,PROXY');
+  assert.ok(adsDomain >= 0 && adsDomain < adsClassical && adsClassical < lan && lan < cnDomain && cnDomain < cnClassical && cnClassical < geoip && geoip < final);
+  assert.doesNotMatch(config, /^\s*-\s*RULE-SET,geoip-cn,DIRECT$/m);
+  assert.doesNotMatch(config, /^\s*-\s*GEOIP,CN,DIRECT$/m);
+  assert.equal((config.match(/^\s*-\s*MATCH,/gm) ?? []).length, 1);
+  assert.doesNotMatch(config, /^\s*-\s*MATCH,DIRECT$/m);
+  assert.match(config, /^proxies:\s*\[\]$/m);
+  assert.match(config, /^\s*-\s*name:\s*PROXY\n\s+type:\s*select\n\s+include-all:\s*true$/m);
+  assert.match(config, /^\s*-\s*https:\/\/223\.5\.5\.5\/dns-query$/m);
+  assert.match(config, /^\s*-\s*https:\/\/1\.12\.12\.12\/dns-query$/m);
+  assert.doesNotMatch(config, /^\s*-\s*(?:system|(?:\d{1,3}\.){3}\d{1,3})$/m);
+  assert.match(config, /path: \.\/rules\/network-rules-dist-v2\//);
+  assert.match(config, /\/network-rules-dist\/release\/stash\/rules\//);
+});
+
+test('public Stash main config contains no private environment details', async () => {
+  const config = await readFile(resolve(rootDir, 'stash/NetworkRules.yaml'), 'utf8');
+  assert.doesNotMatch(config, /192\.168\.0\.\d{1,3}(?!\/)|\.(?:internal|local|test)\./i);
 });
 
 test('sing-box fragments do not replace unrelated host policy', async () => {
