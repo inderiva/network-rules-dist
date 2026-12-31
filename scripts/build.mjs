@@ -221,6 +221,19 @@ await addStashProvider('geoip-cn', 'ipcidr', upstream.cnIp.ip_cidr, 'direct');
 const stashOverrideProviders = stashProviders.filter(({ name }) =>
   name.startsWith('geosite-category-ads-all-') || (privateProfile && name.startsWith('custom-'))
 );
+function stashRuleProvidersYaml(providers) {
+  return [
+    'rule-providers:',
+    ...providers.flatMap(({ name, behavior, relative }) => [
+      `  ${name}:`,
+      `    behavior: ${behavior}`,
+      '    format: yaml',
+      `    path: ${rulesBaseUrl ? `./rules/${stashCacheNamespace}/${name}.yaml` : `./${relative}`}`,
+      ...(rulesBaseUrl ? [`    url: ${rulesBaseUrl}/stash/${relative}`] : []),
+      '    interval: 86400'
+    ])
+  ];
+}
 function stashOverride(providers, chinaDirect = false) {
   return [
     chinaDirect ? "name: 'Network Rules - China Direct'" : "name: 'Network Rules'",
@@ -230,32 +243,99 @@ function stashOverride(providers, chinaDirect = false) {
         ? "desc: '私有覆盖与广告拦截，不修改通用国内直连策略'"
         : "desc: '仅添加广告拦截，不修改直连、代理或最终策略'",
     ...(homepage ? [`homepage: '${homepage}'`] : []),
-    'rule-providers:',
-    ...providers.flatMap(({ name, behavior, relative }) => [
-      `  ${name}:`,
-      `    behavior: ${behavior}`,
-      '    format: yaml',
-      `    path: ${rulesBaseUrl ? `./rules/${stashCacheNamespace}/${name}.yaml` : `./${relative}`}`,
-      ...(rulesBaseUrl ? [`    url: ${rulesBaseUrl}/stash/${relative}`] : []),
-      '    interval: 86400'
-    ]),
+    ...stashRuleProvidersYaml(providers),
     'rules:',
     ...providers.map(({ name, action }) => `  - RULE-SET,${name},${clientPolicy(action, targets.stash.proxy_policy)}`),
     ''
   ].join('\n');
 }
 await writeAtomic(resolve(stashDir, 'NetworkRules.stoverride'), stashOverride(stashOverrideProviders));
-await writeAtomic(resolve(stashDir, 'NetworkRules-ChinaDirect.stoverride'), stashOverride(
-  stashProviders.filter(({ name }) => privateProfile || !name.startsWith('custom-')), true
-));
+const stashChinaDirectProviders = stashProviders.filter(({ name }) => privateProfile || !name.startsWith('custom-'));
+await writeAtomic(resolve(stashDir, 'NetworkRules-ChinaDirect.stoverride'), stashOverride(stashChinaDirectProviders, true));
+if (!privateProfile) {
+  const stashPublicProviders = stashProviders.filter(({ name }) => !name.startsWith('custom-'));
+  const stashAdsRules = stashPublicProviders
+    .filter(({ name }) => name.startsWith('geosite-category-ads-all-'))
+    .map(({ name }) => `  - RULE-SET,${name},REJECT`);
+  const stashCnDomainRules = stashPublicProviders
+    .filter(({ name }) => name.startsWith('geosite-cn-'))
+    .map(({ name }) => `  - RULE-SET,${name},DIRECT`);
+  const stashCnIpRules = stashPublicProviders
+    .filter(({ name }) => name === 'geoip-cn')
+    .map(({ name }) => `  - RULE-SET,${name},DIRECT,no-resolve`);
+  const stashMainConfig = [
+    '# Network Rules - Stash main configuration',
+    '# Public rules only; add proxies or proxy-providers locally or via an override.',
+    '',
+    'mode: rule',
+    'log-level: info',
+    'ipv6: false',
+    '',
+    'dns:',
+    '  enable: true',
+    '  ipv6: false',
+    '  enhanced-mode: fake-ip',
+    '  fake-ip-range: 198.18.0.1/16',
+    '  default-nameserver:',
+    '    - https://223.5.5.5/dns-query',
+    '    - https://1.12.12.12/dns-query',
+    '  nameserver:',
+    '    - https://223.5.5.5/dns-query',
+    '    - https://1.12.12.12/dns-query',
+    '  fake-ip-filter:',
+    "    - '*.lan'",
+    "    - '*.local'",
+    "    - 'localhost'",
+    "    - 'captive.apple.com'",
+    '',
+    '# Add static proxies here, configure proxy-providers, or inject them via a local override.',
+    'proxies: []',
+    '',
+    'proxy-groups:',
+    `  - name: ${targets.stash.proxy_policy}`,
+    '    type: select',
+    '    include-all: true',
+    '',
+    ...stashRuleProvidersYaml(stashPublicProviders),
+    '',
+    'rules:',
+    '  # Advertising must be rejected before China direct rules.',
+    ...stashAdsRules,
+    '',
+    '  # Local networks.',
+    '  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve',
+    '  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve',
+    '  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve',
+    '  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve',
+    '  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve',
+    '  - IP-CIDR6,::1/128,DIRECT,no-resolve',
+    '  - IP-CIDR6,fc00::/7,DIRECT,no-resolve',
+    '  - IP-CIDR6,fe80::/10,DIRECT,no-resolve',
+    '',
+    '  # China domains and direct China IP connections direct; no-resolve avoids local DNS for other domains.',
+    ...stashCnDomainRules,
+    ...stashCnIpRules,
+    `  - MATCH,${targets.stash.proxy_policy}`,
+    ''
+  ].join('\n');
+  await writeAtomic(resolve(stashDir, 'NetworkRules.yaml'), stashMainConfig);
+}
 await writeAtomic(resolve(stashDir, 'USAGE.md'), `# Stash
 
-选择一个覆写文件启用：
+${privateProfile
+  ? `本仓库的 \`NetworkRules.stoverride\` 只提供私有例外和广告拦截；国内分流需由已启用的主配置负责。可配合公开仓库的 \`stash/NetworkRules.yaml\` 主配置使用（Stash 会将覆写规则插到主配置规则之前，私有例外优先于通用国内直连）。
 
-- \`NetworkRules.stoverride\`：${privateProfile ? '私有例外和广告拦截' : '广告拦截'}，国内分流由主配置负责。
-- \`NetworkRules-ChinaDirect.stoverride\`：${privateProfile ? '私有例外、' : ''}广告拦截、国内域名和国内 IP 直连；其余流量沿用主配置的最终策略。国内 IP 规则会在需要时触发 DNS 解析。
+如果现有主配置缺少国内分流，也可选用 \`NetworkRules-ChinaDirect.stoverride\`（私有例外、广告拦截、国内域名和国内 IP 直连，二选一）。`
+  : `推荐使用主配置 \`NetworkRules.yaml\`（国内直连、其余流量走 \`${targets.stash.proxy_policy}\`）：
 
-两个文件二选一。Stash 会把覆写的规则插到主配置规则前面；如果主配置已有必须优先代理的特殊域名，应先核对顺序。节点、DNS 和最终策略继续由主配置维护。${rulesBaseUrl ? '' : '\n\n本地导入请保留整个 stash 目录及 rules 子目录；只导入覆写文件不足以加载本地规则。'}
+- \`NetworkRules.yaml\`：不含任何私有节点，\`${targets.stash.proxy_policy}\` 策略组启用 \`include-all: true\`。可直接订阅后通过本地覆写注入 \`proxies\` / \`proxy-providers\` 与私有分流规则（覆写规则会插在主配置之前，不会被国内直连截胡），也可以复制到本地直接填入节点。
+- 路由顺序为：广告拦截 → 局域网直连 → 国内域名直连 → 国内 IP 直连（\`RULE-SET,geoip-cn,DIRECT,no-resolve\`，仅匹配裸 IP，不为未收录域名触发本地 DNS）→ \`MATCH,${targets.stash.proxy_policy}\`。
+- DNS 使用阿里（\`https://223.5.5.5/dns-query\`）与腾讯（\`https://1.12.12.12/dns-query\`）IP 型 DoH，启用 Fake IP 并关闭 IPv6，不配置明文 DNS 或系统 DNS 回退。
+
+如果继续使用已有主配置，也可以改用以下两个覆写文件之一（二选一，不要与 \`NetworkRules.yaml\` 重复启用）：
+
+- \`NetworkRules.stoverride\`：仅广告拦截，国内分流由主配置负责。
+- \`NetworkRules-ChinaDirect.stoverride\`：广告拦截、国内域名和国内 IP 直连；其余流量沿用主配置的最终策略。Stash 会把覆写规则插到主配置规则前面，且国内 IP 规则会触发 DNS 解析；若主配置有优先走特定节点的私有规则，应改用 \`NetworkRules.yaml\` 主配置。`}${rulesBaseUrl ? '' : '\n\n本地导入请保留整个 stash 目录及 rules 子目录；只导入覆写文件不足以加载本地规则。'}
 `);
 
 const shadowrocketDir = resolve(outputDir, 'shadowrocket');
