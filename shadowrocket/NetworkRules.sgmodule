@@ -17,6 +17,7 @@ DOMAIN,adblogger.vk.com,REJECT
 DOMAIN,adblogger.vk.ru,REJECT
 DOMAIN,adeventtracker.spotify.com,REJECT
 DOMAIN,adfstat.yandex.ru,REJECT
+DOMAIN,ads-api.twitter.com,REJECT
 DOMAIN,ads-gate.wildberries.ru,REJECT
 DOMAIN,ads-img.mozilla.org,REJECT
 DOMAIN,ads-integration.rustore.ru,REJECT
@@ -263,8 +264,10 @@ DOMAIN-SUFFIX,adpm.app.qq.com,REJECT
 DOMAIN-SUFFIX,ads-api-o.api.leiniao.com,REJECT
 DOMAIN-SUFFIX,ads-api-t.my7v.com,REJECT
 DOMAIN-SUFFIX,ads-api.duolingo.com,REJECT
+DOMAIN-SUFFIX,ads-api.tiktok.com,REJECT
 DOMAIN-SUFFIX,ads-o.res.leiniao.com,REJECT
 DOMAIN-SUFFIX,ads-pixiv.net,REJECT
+DOMAIN-SUFFIX,ads-sg.tiktok.com,REJECT
 DOMAIN-SUFFIX,ads-twitter.com,REJECT
 DOMAIN-SUFFIX,ads-union.jd.com,REJECT
 DOMAIN-SUFFIX,ads-uo.api.leiniao.com,REJECT
@@ -277,6 +280,7 @@ DOMAIN-SUFFIX,ads.sber.ru,REJECT
 DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
 DOMAIN-SUFFIX,ads.sina.com,REJECT
 DOMAIN-SUFFIX,ads.sohu.com,REJECT
+DOMAIN-SUFFIX,ads.tiktok.com,REJECT
 DOMAIN-SUFFIX,ads.trafficjunky.net,REJECT
 DOMAIN-SUFFIX,ads.uc.cn,REJECT
 DOMAIN-SUFFIX,ads.union.jd.com,REJECT
@@ -356,7 +360,6 @@ DOMAIN-SUFFIX,analytics-data.io,REJECT
 DOMAIN-SUFFIX,analytics.163.com,REJECT
 DOMAIN-SUFFIX,analytics.cloud.unity3d.com,REJECT
 DOMAIN-SUFFIX,analytics.facebook.com,REJECT
-DOMAIN-SUFFIX,analytics.tiktok.com,REJECT
 DOMAIN-SUFFIX,analytics.umetrip.com,REJECT
 DOMAIN-SUFFIX,analytics.vk.com,REJECT
 DOMAIN-SUFFIX,analytics.vpc.duolingo.com,REJECT
@@ -380,7 +383,6 @@ DOMAIN-SUFFIX,appmetrica.yandex.com,REJECT
 DOMAIN-SUFFIX,appmetrica.yandex.net,REJECT
 DOMAIN-SUFFIX,appmetrica.yandex.ru,REJECT
 DOMAIN-SUFFIX,appmetrica.yango.com,REJECT
-DOMAIN-SUFFIX,appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,apptracer.ru,REJECT
 DOMAIN-SUFFIX,ar.umeng.com,REJECT
 DOMAIN-SUFFIX,ark.letv.com,REJECT
@@ -470,7 +472,6 @@ DOMAIN-SUFFIX,data.mistat.india.xiaomi.com,REJECT
 DOMAIN-SUFFIX,data.mistat.intl.xiaomi.com,REJECT
 DOMAIN-SUFFIX,data.mistat.rus.xiaomi.com,REJECT
 DOMAIN-SUFFIX,data.mistat.xiaomi.com,REJECT
-DOMAIN-SUFFIX,datayi.cn,REJECT
 DOMAIN-SUFFIX,dc.letv.com,REJECT
 DOMAIN-SUFFIX,decide.mixpanel.com,REJECT
 DOMAIN-SUFFIX,demdex.net,REJECT
@@ -524,10 +525,7 @@ DOMAIN-SUFFIX,g3.letv.com,REJECT
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
 DOMAIN-SUFFIX,gdtimg.com,REJECT
 DOMAIN-SUFFIX,gemini.yahoo.com,REJECT
-DOMAIN-SUFFIX,getsentry.com,REJECT
 DOMAIN-SUFFIX,gia.jd.com,REJECT
-DOMAIN-SUFFIX,gio.ren,REJECT
-DOMAIN-SUFFIX,giocdn.com,REJECT
 DOMAIN-SUFFIX,gmossp-sp.jp,REJECT
 DOMAIN-SUFFIX,go2.global,REJECT
 DOMAIN-SUFFIX,google-analytics-cn.com,REJECT
@@ -554,9 +552,6 @@ DOMAIN-SUFFIX,googlevads-cn.com,REJECT
 DOMAIN-SUFFIX,gozendata.com,REJECT
 DOMAIN-SUFFIX,graph-fallback.instagram.com,REJECT
 DOMAIN-SUFFIX,graph.instagram.com,REJECT
-DOMAIN-SUFFIX,growin.cn,REJECT
-DOMAIN-SUFFIX,growingio.cn,REJECT
-DOMAIN-SUFFIX,growingio.com,REJECT
 DOMAIN-SUFFIX,gs.amplitude.com,REJECT
 DOMAIN-SUFFIX,gs.eu.amplitude.com,REJECT
 DOMAIN-SUFFIX,guanggaoad.youku.com,REJECT
@@ -790,16 +785,9 @@ DOMAIN-SUFFIX,sbeacon.sina.com.cn,REJECT
 DOMAIN-SUFFIX,sbermarketing.ru,REJECT
 DOMAIN-SUFFIX,sclick.baidu.com,REJECT
 DOMAIN-SUFFIX,sdkclick.mobile.sina.cn,REJECT
-DOMAIN-SUFFIX,segment.com,REJECT
-DOMAIN-SUFFIX,segment.io,REJECT
-DOMAIN-SUFFIX,segmenthub.com,REJECT
-DOMAIN-SUFFIX,segmentify.com,REJECT
 DOMAIN-SUFFIX,sensors.umetrip.com.cn,REJECT
-DOMAIN-SUFFIX,sentry-cdn.com,REJECT
 DOMAIN-SUFFIX,sentry.d.mi.com,REJECT
 DOMAIN-SUFFIX,sentry.d.xiaomi.net,REJECT
-DOMAIN-SUFFIX,sentry.dev,REJECT
-DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,sentry.music.163.com,REJECT
 DOMAIN-SUFFIX,serving-sys.com,REJECT
 DOMAIN-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -824,7 +812,6 @@ DOMAIN-SUFFIX,ssp.api.tappx.com,REJECT
 DOMAIN-SUFFIX,stat.m.jd.com,REJECT
 DOMAIN-SUFFIX,stat.y.qq.com,REJECT
 DOMAIN-SUFFIX,stat.youku.com,REJECT
-DOMAIN-SUFFIX,static.hotjar.com,REJECT
 DOMAIN-SUFFIX,static.javhd.com,REJECT
 DOMAIN-SUFFIX,static.sensorsdata.cn,REJECT
 DOMAIN-SUFFIX,statis.api.3g.youku.com,REJECT
