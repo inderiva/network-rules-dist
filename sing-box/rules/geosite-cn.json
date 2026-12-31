@@ -1314,6 +1314,7 @@
         "aihuishou.com",
         "aiketour.com",
         "aiops.com",
+        "aipage.cn",
         "aipage.com",
         "aipai.com",
         "aiqicha.baidu.com",
@@ -1768,6 +1769,7 @@
         "baidupan.com",
         "baidupcs.com",
         "baidustatic.com",
+        "baiduyijian.com",
         "baiduyuncdn.cn",
         "baiduyuncdn.com",
         "baiduyuncdn.net",
@@ -1835,6 +1837,7 @@
         "bce-cdn.com",
         "bce-cdn.net",
         "bcebos.com",
+        "bcehost.com",
         "bcelive.com",
         "bcfmglobal.com",
         "bcvbw.com",
@@ -2537,6 +2540,7 @@
         "chaoxingv.com",
         "chashebao.com",
         "chaspark.com",
+        "chat.baidu.com",
         "chat.top",
         "chatdrama.cn",
         "chatdrama.net",
@@ -3150,6 +3154,7 @@
         "cydiabc.top",
         "cyol.com",
         "cyol.net",
+        "cysuo.com",
         "cyts.com",
         "cytxl.com.cn",
         "cyzone.cn",
@@ -9295,6 +9300,7 @@
         "yiwanzhushou.com",
         "yixc.com",
         "yixi.tv",
+        "yiyan.baidu.com",
         "yiyaojd.com",
         "yiyouliao.com",
         "yizhibo.com",
@@ -9753,14 +9759,14 @@
         "zzzmap.com"
       ],
       "domain_regex": [
+        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
+        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$",
         ".+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$",
         "^cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com$",
         "^.+-mihayo\\.akamaized\\.net$",
-        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$",
-        ".+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
-        "^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
+        "^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$",
         "^nis.+\\.10010\\.com$",
-        "^epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com$"
+        ".+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$"
       ]
     }
   ]
