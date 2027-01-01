@@ -1,7 +1,7 @@
 # NAME: geosite-category-ads-all-domain
 # REPO: https://github.com/inderiva/network-rules-dist
 # TYPE: domain-set
-# TOTAL: 904
+# TOTAL: 905
 
 .1rx.io
 .2mdn-cn.net
@@ -125,6 +125,7 @@
 .ads.yandex.ru
 .ads.youtube.com
 .adsadvisor.io
+.adsbygoogle.com
 .adscdn.baidu.com
 .adsclick.qq.com
 .adse.wsa.ximalaya.com

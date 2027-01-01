@@ -292,6 +292,7 @@ DOMAIN-SUFFIX,ads.yandex,REJECT
 DOMAIN-SUFFIX,ads.yandex.ru,REJECT
 DOMAIN-SUFFIX,ads.youtube.com,REJECT
 DOMAIN-SUFFIX,adsadvisor.io,REJECT
+DOMAIN-SUFFIX,adsbygoogle.com,REJECT
 DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
 DOMAIN-SUFFIX,adsclick.qq.com,REJECT
 DOMAIN-SUFFIX,adse.wsa.ximalaya.com,REJECT
